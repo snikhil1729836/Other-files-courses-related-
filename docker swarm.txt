@@ -1,0 +1,918 @@
+Requesting a Cloud Shell.Succeeded. 
+Connecting terminal...
+
+
+MOTD: You can now copy & paste in Cloud Shell using Ctrl+C/Ctrl+V (Linux/Windows) or Cmd+C/Cmd+V (Mac)! Learn more: https://aka.ms/cloudshell/copy-paste
+
+VERBOSE: Authenticating to Azure ...
+PS /home/azureuser> ssh snikhil1729@20.84.154.68              
+snikhil1729@20.84.154.68's password: 
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.14.0-1017-azure x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Mar  3 04:17:00 UTC 2026
+
+  System load:  0.03               Processes:             144
+  Usage of /:   24.7% of 28.02GB   Users logged in:       1
+  Memory usage: 11%                IPv4 address for eth0: 172.20.0.4
+  Swap usage:   0%
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+*** System restart required ***
+Last login: Tue Mar  3 03:12:35 2026 from 4.151.247.225
+snikhil1729@vmdoc:~$ sudo su -
+root@vmdoc:~# sudo apt update
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Reading package lists... Done         
+Building dependency tree... Done
+Reading state information... Done
+All packages are up to date.
+root@vmdoc:~# docker swarm --help
+Usage:  docker swarm COMMAND
+
+Manage Swarm
+
+Commands:
+  init        Initialize a swarm
+  join        Join a swarm as a node and/or manager
+
+Run 'docker swarm COMMAND --help' for more information on a command.
+root@vmdoc:~# docker swarm init 
+Swarm initialized: current node (4uusdwj6ulpaiwuirjpkc63j9) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-08ujxjqaefm8sqqc5q1lv0ldsh0gerz5ohgtbe4e41mq21niqn-abrn3t6iovrorzim2q9w5xay9 172.20.0.4:2377
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+root@vmdoc:~# docker node ls
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4uusdwj6ulpaiwuirjpkc63j9 *   vmdoc      Ready     Active         Leader           29.2.1
+root@vmdoc:~# docker network ls
+NETWORK ID     NAME              DRIVER    SCOPE
+22e3f97cd57e   bridge            bridge    local
+031ce14e0ccd   docker_gwbridge   bridge    local
+a829d8dc4d48   host              host      local
+85clj4c9h1u7   ingress           overlay   swarm
+ec2477fe86b2   none              null      local
+ee8ac4375d1b   web               bridge    local
+root@vmdoc:~# docker node ls
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4uusdwj6ulpaiwuirjpkc63j9 *   vmdoc      Ready     Active         Leader           29.2.1
+root@vmdoc:~# docker node ls
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4uusdwj6ulpaiwuirjpkc63j9 *   vmdoc      Ready     Active         Leader           29.2.1
+root@vmdoc:~# docker swarm init
+Error response from daemon: This node is already part of a swarm. Use "docker swarm leave" to leave this swarm and join another one.
+root@vmdoc:~# docker swarm leave
+Error response from daemon: You are attempting to leave the swarm on a node that is participating as a manager. Removing the last manager erases all current state of the swarm. Use `--force` to ignore this message.
+root@vmdoc:~# docker swarm --f leave
+unknown flag: --f
+
+Usage:  docker swarm
+
+Run 'docker swarm --help' for more information
+root@vmdoc:~# docker swarm --force leave
+unknown flag: --force
+
+Usage:  docker swarm
+
+Run 'docker swarm --help' for more information
+root@vmdoc:~# docker swarm --help
+Usage:  docker swarm COMMAND
+
+Manage Swarm
+
+Commands:
+  ca          Display and rotate the root CA
+  init        Initialize a swarm
+  join        Join a swarm as a node and/or manager
+  join-token  Manage join tokens
+  leave       Leave the swarm
+  unlock      Unlock swarm
+  unlock-key  Manage the unlock key
+  update      Update the swarm
+
+Run 'docker swarm COMMAND --help' for more information on a command.
+root@vmdoc:~# docker network ls
+NETWORK ID     NAME              DRIVER    SCOPE
+22e3f97cd57e   bridge            bridge    local
+031ce14e0ccd   docker_gwbridge   bridge    local
+a829d8dc4d48   host              host      local
+85clj4c9h1u7   ingress           overlay   swarm
+ec2477fe86b2   none              null      local
+ee8ac4375d1b   web               bridge    local
+root@vmdoc:~# docker swarm --help
+Usage:  docker swarm COMMAND
+
+Manage Swarm
+
+Commands:
+  ca          Display and rotate the root CA
+  init        Initialize a swarm
+  join        Join a swarm as a node and/or manager
+  join-token  Manage join tokens
+  leave       Leave the swarm
+  unlock      Unlock swarm
+  unlock-key  Manage the unlock key
+  update      Update the swarm
+
+Run 'docker swarm COMMAND --help' for more information on a command.
+root@vmdoc:~# docker swarm init
+Error response from daemon: This node is already part of a swarm. Use "docker swarm leave" to leave this swarm and join another one.
+root@vmdoc:~# docker service ls
+ID        NAME      MODE      REPLICAS   IMAGE     PORTS
+root@vmdoc:~# docker sevice --help
+Usage:  docker [OPTIONS] COMMAND
+
+A self-sufficient runtime for containers
+
+Common Commands:
+  run         Create and run a new container from an image
+  exec        Execute a command in a running container
+  ps          List containers
+  build       Build an image from a Dockerfile
+  bake        Build from a file
+  pull        Download an image from a registry
+  push        Upload an image to a registry
+  images      List images
+  login       Authenticate to a registry
+  logout      Log out from a registry
+  search      Search Docker Hub for images
+  version     Show the Docker version information
+  info        Display system-wide information
+
+Management Commands:
+  builder     Manage builds
+  buildx*     Docker Buildx
+  compose*    Docker Compose
+  container   Manage containers
+  context     Manage contexts
+  image       Manage images
+  manifest    Manage Docker image manifests and manifest lists
+  network     Manage networks
+  plugin      Manage plugins
+  system      Manage Docker
+  volume      Manage volumes
+
+Swarm Commands:
+  config      Manage Swarm configs
+  node        Manage Swarm nodes
+  secret      Manage Swarm secrets
+  service     Manage Swarm services
+  stack       Manage Swarm stacks
+  swarm       Manage Swarm
+
+Commands:
+  attach      Attach local standard input, output, and error streams to a running container
+  commit      Create a new image from a container's changes
+  cp          Copy files/folders between a container and the local filesystem
+  create      Create a new container
+  diff        Inspect changes to files or directories on a container's filesystem
+  events      Get real time events from the server
+  export      Export a container's filesystem as a tar archive
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Return low-level information on Docker objects
+  kill        Kill one or more running containers
+  load        Load an image from a tar archive or STDIN
+  logs        Fetch the logs of a container
+  pause       Pause all processes within one or more containers
+  port        List port mappings or a specific mapping for the container
+  rename      Rename a container
+  restart     Restart one or more containers
+  rm          Remove one or more containers
+  rmi         Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  start       Start one or more stopped containers
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop one or more running containers
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+  top         Display the running processes of a container
+  unpause     Unpause all processes within one or more containers
+  update      Update configuration of one or more containers
+  wait        Block until one or more containers stop, then print their exit codes
+
+Global Options:
+      --config string      Location of client config files (default
+                           "/root/.docker")
+  -c, --context string     Name of the context to use to connect to the
+                           daemon (overrides DOCKER_HOST env var and default
+                           context set with "docker context use")
+  -D, --debug              Enable debug mode
+  -H, --host string        Daemon socket to connect to
+  -l, --log-level string   Set the logging level ("debug", "info", "warn",
+                           "error", "fatal") (default "info")
+      --tls                Use TLS; implied by --tlsverify
+      --tlscacert string   Trust certs signed only by this CA (default
+                           "/root/.docker/ca.pem")
+      --tlscert string     Path to TLS certificate file (default
+                           "/root/.docker/cert.pem")
+      --tlskey string      Path to TLS key file (default "/root/.docker/key.pem")
+      --tlsverify          Use TLS and verify the remote
+  -v, --version            Print version information and quit
+
+Run 'docker COMMAND --help' for more information on a command.
+
+For more help on how to use Docker, head to https://docs.docker.com/go/guides/
+root@vmdoc:~# docker service create -p 8090:80 --name webservice alpine
+lxwplm324qeihwu29p9ynyokc
+overall progress: 0 out of 1 tasks 
+1/1: ready     
+^COperation continuing in background.
+root@vmdoc:~# docker service create -p 8090:80 --name webservice nginx
+Error response from daemon: rpc error: code = InvalidArgument desc = port '8090' is already in use by service 'webservice' (lxwplm324qeihwu29p9ynyokc) as an ingress port
+root@vmdoc:~# docker service ls
+ID             NAME         MODE         REPLICAS   IMAGE           PORTS
+lxwplm324qei   webservice   replicated   0/1        alpine:latest   *:8090->80/tcp
+root@vmdoc:~# docker service create -p 8090:80 --name webservice alpine
+Error response from daemon: rpc error: code = InvalidArgument desc = port '8090' is already in use by service 'webservice' (lxwplm324qeihwu29p9ynyokc) as an ingress port
+root@vmdoc:~# docker service create -p 8080:80 --name webservice alpine
+Error response from daemon: rpc error: code = AlreadyExists desc = name conflicts with an existing object: service webservice already exists
+root@vmdoc:~# docker service create -p 8080:80 --name webservice1 alpine
+bty4yxizvbo5bbwo37ql5uoes
+overall progress: 0 out of 1 tasks 
+1/1: ready     
+verify: Detected task failure 
+^COperation continuing in background.
+Use `docker service ps bty4yxizvbo5bbwo37ql5uoes` to check progress.
+=============================================================================================
+other vm
+
+Requesting a Cloud Shell.Succeeded. 
+Connecting terminal...
+
+Welcome to Azure Cloud Shell
+
+Type "az" to use Azure CLI
+Type "help" to learn about Cloud Shell
+
+
+MOTD: You can now drag and drop files to upload them to Cloud Shell! Learn more: https://aka.ms/cloudshell/manage-files
+
+VERBOSE: Authenticating to Azure ...
+PS /home/azureuser> ssh snikhil1729@20.84.154.68              
+snikhil1729@20.84.154.68's password: 
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.14.0-1017-azure x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Mar  3 03:12:34 UTC 2026
+
+  System load:  0.1                Processes:             141
+  Usage of /:   24.6% of 28.02GB   Users logged in:       0
+  Memory usage: 11%                IPv4 address for eth0: 172.20.0.4
+  Swap usage:   0%
+
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+*** System restart required ***
+Last login: Mon Mar  2 15:35:40 2026 from 20.225.211.35
+snikhil1729@vmdoc:~$ sudo su -
+root@vmdoc:~# pwd
+/root
+root@vmdoc:~# sudo apt update
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Reading package lists... Done                      
+Building dependency tree... Done
+Reading state information... Done
+All packages are up to date.
+root@vmdoc:~# docker
+Usage:  docker [OPTIONS] COMMAND
+
+A self-sufficient runtime for containers
+
+Common Commands:
+  run         Create and run a new container from an image
+  exec        Execute a command in a running container
+  ps          List containers
+  build       Build an image from a Dockerfile
+  bake        Build from a file
+  pull        Download an image from a registry
+  push        Upload an image to a registry
+  images      List images
+  login       Authenticate to a registry
+  logout      Log out from a registry
+  search      Search Docker Hub for images
+  version     Show the Docker version information
+  info        Display system-wide information
+
+Management Commands:
+  builder     Manage builds
+  buildx*     Docker Buildx
+  compose*    Docker Compose
+  container   Manage containers
+  context     Manage contexts
+  image       Manage images
+  manifest    Manage Docker image manifests and manifest lists
+  network     Manage networks
+  plugin      Manage plugins
+  system      Manage Docker
+  volume      Manage volumes
+
+Swarm Commands:
+  swarm       Manage Swarm
+
+Commands:
+  attach      Attach local standard input, output, and error streams to a running container
+  commit      Create a new image from a container's changes
+  cp          Copy files/folders between a container and the local filesystem
+  create      Create a new container
+  diff        Inspect changes to files or directories on a container's filesystem
+  events      Get real time events from the server
+  export      Export a container's filesystem as a tar archive
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Return low-level information on Docker objects
+  kill        Kill one or more running containers
+  load        Load an image from a tar archive or STDIN
+  logs        Fetch the logs of a container
+  pause       Pause all processes within one or more containers
+  port        List port mappings or a specific mapping for the container
+  rename      Rename a container
+  restart     Restart one or more containers
+  rm          Remove one or more containers
+  rmi         Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  start       Start one or more stopped containers
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop one or more running containers
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+  top         Display the running processes of a container
+  unpause     Unpause all processes within one or more containers
+  update      Update configuration of one or more containers
+  wait        Block until one or more containers stop, then print their exit codes
+
+Global Options:
+      --config string      Location of client config files (default "/root/.docker")
+  -c, --context string     Name of the context to use to connect to the daemon (overrides DOCKER_HOST env var and default context set with "docker context use")
+  -D, --debug              Enable debug mode
+  -H, --host string        Daemon socket to connect to
+  -l, --log-level string   Set the logging level ("debug", "info", "warn", "error", "fatal") (default "info")
+      --tls                Use TLS; implied by --tlsverify
+      --tlscacert string   Trust certs signed only by this CA (default "/root/.docker/ca.pem")
+      --tlscert string     Path to TLS certificate file (default "/root/.docker/cert.pem")
+      --tlskey string      Path to TLS key file (default "/root/.docker/key.pem")
+      --tlsverify          Use TLS and verify the remote
+  -v, --version            Print version information and quit
+
+Run 'docker COMMAND --help' for more information on a command.
+
+For more help on how to use Docker, head to https://docs.docker.com/go/guides/
+root@vmdoc:~# apt install docker - y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Package docker is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+However the following packages replace it:
+  wmdocker
+
+E: Package 'docker' has no installation candidate
+E: Unable to locate package y
+root@vmdoc:~# apt install docker -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Package docker is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+However the following packages replace it:
+  wmdocker
+
+E: Package 'docker' has no installation candidate
+root@vmdoc:~# docker version
+Client: Docker Engine - Community
+ Version:           29.2.1
+ API version:       1.53
+ Go version:        go1.25.6
+ Git commit:        a5c7197
+ Built:             Mon Feb  2 17:17:26 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.2.1
+  API version:      1.53 (minimum version 1.44)
+  Go version:       go1.25.6
+  Git commit:       6bc6209
+  Built:            Mon Feb  2 17:17:26 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.1
+  GitCommit:        dea7da592f5d1d2b7755e3a161be07f43fad8f75
+ runc:
+  Version:          1.3.4
+  GitCommit:        v1.3.4-0-gd6d73eb8
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+root@vmdoc:~# apt install docker.io -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ containerd.io : Conflicts: containerd
+E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.
+root@vmdoc:~# mkdir files
+root@vmdoc:~# cd files
+root@vmdoc:~/files# docker version
+Client: Docker Engine - Community
+ Version:           29.2.1
+ API version:       1.53
+ Go version:        go1.25.6
+ Git commit:        a5c7197
+ Built:             Mon Feb  2 17:17:26 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.2.1
+  API version:      1.53 (minimum version 1.44)
+  Go version:       go1.25.6
+  Git commit:       6bc6209
+  Built:            Mon Feb  2 17:17:26 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.1
+  GitCommit:        dea7da592f5d1d2b7755e3a161be07f43fad8f75
+ runc:
+  Version:          1.3.4
+  GitCommit:        v1.3.4-0-gd6d73eb8
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+root@vmdoc:~/files# docker --version
+Docker version 29.2.1, build a5c7197
+root@vmdoc:~/files# docker images
+                                                               i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest        25109184c71b       13.1MB         3.95MB    U   
+centos:6             a93df2e96e07        287MB         69.8MB        
+hello-world:latest   ef54e839ef54       25.9kB         9.52kB    U   
+javaapp:v1           57d90188fd26       1.13GB          283MB    U   
+javaapp:v2           6c46da436252       1.13GB          283MB    U   
+javaapp:v3           2680ebceefc4       1.13GB          283MB    U   
+root@vmdoc:~/files# docker ps -a
+CONTAINER ID   IMAGE         COMMAND                  CREATED        STATUS                      PORTS     NAMES
+4c93826ef0c2   hello-world   "/hello"                 12 hours ago   Exited (0) 12 hours ago               musing_elbakyan
+c97cd478d420   hello-world   "/hello"                 17 hours ago   Exited (0) 17 hours ago               inspiring_chaum
+394e60482d61   javaapp:v3    "java -jar test-prog…"   23 hours ago   Exited (130) 23 hours ago             ecstatic_elbakyan
+4e7fb14ed7d2   javaapp:v3    "java -jar test-prog…"   23 hours ago   Up 23 hours                           affectionate_napier
+5ea867b48d8f   javaapp:v2    "/bin/bash"              23 hours ago   Up 23 hours                           objective_saha
+17aeb930a929   javaapp:v1    "/bin/bash"              23 hours ago   Up 23 hours                           affectionate_lovelace
+8d506bdaf949   alpine        "/bin/sh"                24 hours ago   Up 24 hours                           customweb2
+446123d42510   alpine        "/bin/sh"                24 hours ago   Up 24 hours                           customweb1
+b5516c32a604   alpine        "/bin/sh"                24 hours ago   Up 24 hours                           webcontainer2
+2c911a45ff91   alpine        "/bin/sh"                24 hours ago   Up 24 hours                           webcontainer
+root@vmdoc:~/files# docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+22e3f97cd57e   bridge    bridge    local
+a829d8dc4d48   host      host      local
+ec2477fe86b2   none      null      local
+ee8ac4375d1b   web       bridge    local
+root@vmdoc:~/files# ssh snikhil1729@20.83.58.30
+The authenticity of host '20.83.58.30 (20.83.58.30)' can't be established.
+ED25519 key fingerprint is SHA256:XEKqldvuFzvjX1zM0Q+DGNuYOABb8EiQCyBYOXHVjZs.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '20.83.58.30' (ED25519) to the list of known hosts.
+snikhil1729@20.83.58.30's password: 
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.14.0-1017-azure x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Mar  3 04:07:11 UTC 2026
+
+  System load:  0.89              Processes:             130
+  Usage of /:   5.6% of 28.02GB   Users logged in:       0
+  Memory usage: 3%                IPv4 address for eth0: 172.19.0.4
+  Swap usage:   0%
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+snikhil1729@vmdoc1:~$ sudo su -
+root@vmdoc1:~# pwd
+/root
+root@vmdoc1:~# sudo apt-get update
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 Packages [15.0 MB]
+Get:6 http://azure.archive.ubuntu.com/ubuntu noble/universe Translation-en [5982 kB]
+Get:7 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 Components [3871 kB]
+Get:8 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 c-n-f Metadata [301 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [269 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu noble/multiverse Translation-en [118 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu noble/multiverse amd64 Components [35.0 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu noble/multiverse amd64 c-n-f Metadata [8328 B]
+Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1800 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [175 kB]
+Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 c-n-f Metadata [16.5 kB]
+Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1558 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [316 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [386 kB]
+Get:20 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 c-n-f Metadata [32.7 kB]
+Get:21 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2735 kB]
+Get:22 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [630 kB]
+Get:23 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Components [212 B]
+Get:24 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [32.1 kB]
+Get:25 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [7044 B]
+Get:26 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:27 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 c-n-f Metadata [496 B]
+Get:28 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [40.4 kB]
+Get:29 http://azure.archive.ubuntu.com/ubuntu noble-backports/main Translation-en [9208 B]
+Get:30 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [7300 B]
+Get:31 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 c-n-f Metadata [368 B]
+Get:32 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [29.5 kB]
+Get:33 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe Translation-en [17.9 kB]
+Get:34 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [10.5 kB]
+Get:35 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 c-n-f Metadata [1444 B]
+Get:36 http://azure.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [216 B]
+Get:37 http://azure.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:38 http://azure.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+Get:39 http://azure.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+Get:40 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1494 kB]
+Get:41 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [240 kB]
+Get:42 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Components [21.5 kB]
+Get:43 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 c-n-f Metadata [9932 B]
+Get:44 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [973 kB]
+Get:45 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [218 kB]
+Get:46 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Components [74.2 kB]
+Get:47 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 c-n-f Metadata [20.6 kB]
+Get:48 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2568 kB]
+Get:49 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [596 kB]
+Get:50 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Components [212 B]
+Get:51 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [28.8 kB]
+Get:52 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [6732 B]
+Get:53 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Components [212 B]
+Get:54 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 c-n-f Metadata [396 B]
+Fetched 40.4 MB in 6s (6736 kB/s)  
+Reading package lists... Done
+root@vmdoc1:~# apt install -y docker
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Package docker is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+However the following packages replace it:
+  wmdocker
+
+E: Package 'docker' has no installation candidate
+root@vmdoc1:~# apt install docker.io -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  bridge-utils containerd dns-root-data dnsmasq-base pigz runc ubuntu-fan
+Suggested packages:
+  ifupdown aufs-tools cgroupfs-mount | cgroup-lite debootstrap docker-buildx
+  docker-compose-v2 docker-doc rinse zfs-fuse | zfsutils
+The following NEW packages will be installed:
+  bridge-utils containerd dns-root-data dnsmasq-base docker.io pigz runc
+  ubuntu-fan
+0 upgraded, 8 newly installed, 0 to remove and 44 not upgraded.
+Need to get 76.1 MB of archives.
+After this operation, 288 MB of additional disk space will be used.
+Get:1 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 pigz amd64 2.8-1 [65.6 kB]
+Get:2 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 bridge-utils amd64 1.7.1-1ubuntu2 [33.9 kB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 runc amd64 1.3.3-0ubuntu1~24.04.3 [8815 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 containerd amd64 1.7.28-0ubuntu1~24.04.2 [38.4 MB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dns-root-data all 2024071801~ubuntu0.24.04.1 [5918 B]
+Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dnsmasq-base amd64 2.90-2ubuntu0.1 [376 kB]
+Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 docker.io amd64 28.2.2-0ubuntu1~24.04.1 [28.3 MB]
+Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 ubuntu-fan all 0.12.16+24.04.1 [34.2 kB]
+Fetched 76.1 MB in 4s (17.2 MB/s)      
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend requires a screen at least 13 lines tall and 31 columns wide.)
+debconf: falling back to frontend: Readline
+Preconfiguring packages ...
+Selecting previously unselected package pigz.
+(Reading database ... 68452 files and directories currently installed.)
+Preparing to unpack .../0-pigz_2.8-1_amd64.deb ...
+Unpacking pigz (2.8-1) ........................................................] 
+Selecting previously unselected package bridge-utils...........................] 
+Preparing to unpack .../1-bridge-utils_1.7.1-1ubuntu2_amd64.deb ...
+Unpacking bridge-utils (1.7.1-1ubuntu2) .......................................] 
+Selecting previously unselected package runc...................................] 
+Preparing to unpack .../2-runc_1.3.3-0ubuntu1~24.04.3_amd64.deb ...
+Unpacking runc (1.3.3-0ubuntu1~24.04.3) .......................................] 
+Selecting previously unselected package containerd.............................] 
+Preparing to unpack .../3-containerd_1.7.28-0ubuntu1~24.04.2_amd64.deb ...
+Unpacking containerd (1.7.28-0ubuntu1~24.04.2) ................................] 
+Selecting previously unselected package dns-root-data..........................] 
+Preparing to unpack .../4-dns-root-data_2024071801~ubuntu0.24.04.1_all.deb ...
+Unpacking dns-root-data (2024071801~ubuntu0.24.04.1) ..........................] 
+Selecting previously unselected package dnsmasq-base...........................] 
+Preparing to unpack .../5-dnsmasq-base_2.90-2ubuntu0.1_amd64.deb ...
+Unpacking dnsmasq-base (2.90-2ubuntu0.1) ......................................] 
+Selecting previously unselected package docker.io..............................] 
+Preparing to unpack .../6-docker.io_28.2.2-0ubuntu1~24.04.1_amd64.deb ...
+Unpacking docker.io (28.2.2-0ubuntu1~24.04.1) .................................] 
+Selecting previously unselected package ubuntu-fan.............................] 
+Preparing to unpack .../7-ubuntu-fan_0.12.16+24.04.1_all.deb ...
+Unpacking ubuntu-fan (0.12.16+24.04.1) ...###..................................] 
+Setting up dnsmasq-base (2.90-2ubuntu0.1) ...##................................] 
+Setting up runc (1.3.3-0ubuntu1~24.04.3) ...#######............................] 
+Setting up dns-root-data (2024071801~ubuntu0.24.04.1) .........................] 
+Setting up bridge-utils (1.7.1-1ubuntu2) ...##############.....................] 
+debconf: unable to initialize frontend: Dialog##############...................] 
+debconf: (Dialog frontend requires a screen at least 13 lines tall and 31 columns wide.)
+debconf: falling back to frontend: Readline
+Setting up pigz (2.8-1) ...###################################.................] 
+Setting up containerd (1.7.28-0ubuntu1~24.04.2) ...###############.............] 
+Created symlink /etc/systemd/system/multi-user.target.wants/containerd.service → /usr/lib/systemd/system/containerd.service.
+Setting up ubuntu-fan (0.12.16+24.04.1) ...##########################..........] 
+Created symlink /etc/systemd/system/multi-user.target.wants/ubuntu-fan.service → /usr/lib/systemd/system/ubuntu-fan.service.
+Setting up docker.io (28.2.2-0ubuntu1~24.04.1) ...#######################......] 
+debconf: unable to initialize frontend: Dialog#############################....] 
+debconf: (Dialog frontend requires a screen at least 13 lines tall and 31 columns wide.)
+debconf: falling back to frontend: Readline
+info: Selecting GID from range 100 to 999 ...
+info: Adding group `docker' (GID 114) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /usr/lib/systemd/system/docker.socket.
+Processing triggers for dbus (1.14.10-4ubuntu4.1) ...########################..] 
+Processing triggers for man-db (2.12.0-4build2) ...
+Scanning processes...                                                              
+Scanning linux images...                                                           
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+root@vmdoc1:~# docker version
+Client:
+ Version:           28.2.2
+ API version:       1.50
+ Go version:        go1.23.1
+ Git commit:        28.2.2-0ubuntu1~24.04.1
+ Built:             Wed Sep 10 14:16:39 2025
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server:
+ Engine:
+  Version:          28.2.2
+  API version:      1.50 (minimum version 1.24)
+  Go version:       go1.23.1
+  Git commit:       28.2.2-0ubuntu1~24.04.1
+  Built:            Wed Sep 10 14:16:39 2025
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          1.7.28
+  GitCommit:        
+ runc:
+  Version:          1.3.3-0ubuntu1~24.04.3
+  GitCommit:        
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        
+root@vmdoc1:~# docker images
+REPOSITORY   TAG       IMAGE ID   CREATED   SIZE
+root@vmdoc1:~# docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+root@vmdoc1:~# docker swarm join --token SWMTKN-1-08ujxjqaefm8sqqc5q1lv0ldsh0gerz5ohgtbe4e41mq21niqn-abrn3t6iovrorzim2q9w5xay9 172.20.0.4:2377
+Error response from daemon: Timeout was reached before node joined. The attempt to join the swarm will continue in the background. Use the "docker info" command to see the current swarm status of your node.
+root@vmdoc1:~# docker info
+Client:
+ Version:    28.2.2
+ Context:    default
+ Debug Mode: false
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 0
+ Server Version: 28.2.2
+ Storage Driver: overlay2
+  Backing Filesystem: extfs
+  Supports d_type: true
+  Using metacopy: false
+  Native Overlay Diff: false
+  userxattr: false
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: error
+  NodeID: 
+  Error: rpc error: code = DeadlineExceeded desc = received context error while waiting for new LB policy update: context deadline exceeded
+  Is Manager: false
+  Node Address: 172.19.0.4
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 
+ runc version: 
+ init version: 
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.14.0-1017-azure
+ Operating System: Ubuntu 24.04.3 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 2
+ Total Memory: 7.707GiB
+ Name: vmdoc1
+ ID: 59297440-5d88-4694-b909-bfd0108bf2e7
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+
+root@vmdoc1:~# docker swarm join --token SWMTKN-1-08ujxjqaefm8sqqc5q1lv0ldsh0gerz5ohgtbe4e41mq21niqn-abrn3t6iovrorzim2q9w5xay9 172.20.0.4:2377
+Error response from daemon: This node is already part of a swarm. Use "docker swarm leave" to leave this swarm and join another one.
+root@vmdoc1:~# docker swarm leave
+Node left the swarm.
+root@vmdoc1:~# docker swarm join --token SWMTKN-1-08ujxjqaefm8sqqc5q1lv0ldsh0gerz5ohgtbe4e41mq21niqn-abrn3t6iovrorzim2q9w5xay9 172.20.0.4:2377
+Error response from daemon: Timeout was reached before node joined. The attempt to join the swarm will continue in the background. Use the "docker info" command to see the current swarm status of your node.
+root@vmdoc1:~# docker node ls
+Error response from daemon: This node is not a swarm manager. Use "docker swarm init" or "docker swarm join" to connect this node to swarm and try again.
+root@vmdoc1:~# docker init
+docker: unknown command: docker init
+
+Run 'docker --help' for more information
+root@vmdoc1:~# docker init --help
+Usage:  docker [OPTIONS] COMMAND
+
+A self-sufficient runtime for containers
+
+Common Commands:
+  run         Create and run a new container from an image
+  exec        Execute a command in a running container
+  ps          List containers
+  build       Build an image from a Dockerfile
+  pull        Download an image from a registry
+  push        Upload an image to a registry
+  images      List images
+  login       Authenticate to a registry
+  logout      Log out from a registry
+  search      Search Docker Hub for images
+  version     Show the Docker version information
+  info        Display system-wide information
+
+Management Commands:
+  builder     Manage builds
+  container   Manage containers
+  context     Manage contexts
+  image       Manage images
+  manifest    Manage Docker image manifests and manifest lists
+  network     Manage networks
+  plugin      Manage plugins
+  system      Manage Docker
+  trust       Manage trust on Docker images
+  volume      Manage volumes
+
+Swarm Commands:
+  swarm       Manage Swarm
+
+Commands:
+  attach      Attach local standard input, output, and error streams to a running container
+  commit      Create a new image from a container's changes
+  cp          Copy files/folders between a container and the local filesystem
+  create      Create a new container
+  diff        Inspect changes to files or directories on a container's filesystem
+  events      Get real time events from the server
+  export      Export a container's filesystem as a tar archive
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Return low-level information on Docker objects
+  kill        Kill one or more running containers
+  load        Load an image from a tar archive or STDIN
+  logs        Fetch the logs of a container
+  pause       Pause all processes within one or more containers
+  port        List port mappings or a specific mapping for the container
+  rename      Rename a container
+  restart     Restart one or more containers
+  rm          Remove one or more containers
+  rmi         Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  start       Start one or more stopped containers
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop one or more running containers
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+  top         Display the running processes of a container
+  unpause     Unpause all processes within one or more containers
+  update      Update configuration of one or more containers
+  wait        Block until one or more containers stop, then print their exit codes
+
+Global Options:
+      --config string      Location of client config files (default
+                           "/root/.docker")
+  -c, --context string     Name of the context to use to connect to the
+                           daemon (overrides DOCKER_HOST env var and default
+                           context set with "docker context use")
+  -D, --debug              Enable debug mode
+  -H, --host list          Daemon socket to connect to
+  -l, --log-level string   Set the logging level ("debug", "info", "warn",
+                           "error", "fatal") (default "info")
+      --tls                Use TLS; implied by --tlsverify
+      --tlscacert string   Trust certs signed only by this CA (default
+                           "/root/.docker/ca.pem")
+      --tlscert string     Path to TLS certificate file (default
+                           "/root/.docker/cert.pem")
+      --tlskey string      Path to TLS key file (default "/root/.docker/key.pem")
+      --tlsverify          Use TLS and verify the remote
+  -v, --version            Print version information and quit
+
+Run 'docker COMMAND --help' for more information on a command.
+
+For more help on how to use Docker, head to https://docs.docker.com/go/guides/
+root@vmdoc1:~# docker node ls
+Error response from daemon: This node is not a swarm manager. Use "docker swarm init" or "docker swarm join" to connect this node to swarm and try again.
+root@vmdoc1:~# docker swarm join --token SWMTKN-1-08ujxjqaefm8sqqc5q1lv0ldsh0gerz5ohgtbe4e41mq21niqn-abrn3t6iovrorzim2q9w5xay9 172.20.0.4:2377
+Error response from daemon: This node is already part of a swarm. Use "docker swarm leave" to leave this swarm and join another one.
+root@vmdoc1:~# 

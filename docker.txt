@@ -1,0 +1,977 @@
+ res
+ tar
+ ts
+ bei
+ ng
+ def
+ err
+ ed:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart getty@tty1.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart serial-getty@ttyS0.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No
+ con
+ tai
+ ner
+ s
+ nee
+ d
+ to
+ be
+ res
+ tar
+ ted
+ .
+
+User
+ ses
+ sio
+ ns
+ run
+ nin
+ g
+ out
+ dat
+ ed
+ bin
+ ari
+ es:
+
+  sn
+  ik
+  hi
+  l1
+  72
+  9
+  @
+  se
+  ss
+  io
+  n
+  #1
+  :
+  ss
+  hd
+  [1
+  66
+  1,
+  17
+  90
+  ],
+  su
+  [1
+  83
+  8]
+
+  sn
+  ik
+  hi
+  l1
+  72
+  9
+  @
+  us
+  er
+  ma
+  na
+  ge
+  r
+  se
+  rv
+  ic
+  e:
+  sy
+  st
+  em
+  d[
+  16
+  66
+  ]
+
+No
+ VM
+ gue
+ sts
+ are
+ run
+ nin
+ g
+ out
+ dat
+ ed
+ hyp
+ erv
+ iso
+ r
+ (sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugince-cl
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Reading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package listsReading package lists... Done
+Building dependency tBuilding dependency tBuilding dependency tBuilding dependency tBuilding dependency tBuilding dependency tree... Done
+Reading state informaReading state informaReading state information... Done
+All packages are up to date.
+Reading package listsReading package listsReading package lists... Done
+Building dependency tBuilding dependency tBuilding dependency tBuilding dependency tBuilding dependency tree... Done
+Reading state informaReading state informaReading state information... Done
+docker-ce is already the newest version (5:29.2.1-1~ubuntu.24.04~noble).
+docker-ce-cli is already the newest version (5:29.2.1-1~ubuntu.24.04~noble).
+containerd.io is already the newest version (2.2.1-1~ubuntu.24.04~noble).
+docker-buildx-plugin is already the newest version (0.31.1-1~ubuntu.24.04~noble).
+docker-compose-plugin is already the newest version (5.1.0-1~ubuntu.24.04~noble).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+rosudo systemctl enable docker  enable doc
+sudo systemctl start dockerystemctl start 
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+root@vmvmvmdocker --versionersion
+Docker version 29.2.1, build a5c7197
+root@vmvmvmvm:~# sudo dsudo docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+17eec7bbc9d7: Pull complete ete 0: DownloaDigest: sha256:ef54e839ef541993b4e87f25e752f7cf4238fa55f017957c2eb44077083d7a6a
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+root@vmvmvmvm:~# sudo usermod -aG docker $USER
+newgrp docker
+root@vmvmvmvm:~# docker version
+Client: Docker Engine - Community
+ Version:           29.2.1
+ API version:       1.53
+ Go version:        go1.25.6
+ Git commit:        a5c7197
+ Built:             Mon Feb  2 17:17:26 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.2.1
+  API version:      1.53 (minimum version 1.44)
+  Go version:       go1.25.6
+  Git commit:       6bc6209
+  Built:            Mon Feb  2 17:17:26 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.1
+  GitCommit:        dea7da592f5d1d2b7755e3a161be07f43fad8f75
+ runc:
+  Version:          1.3.4
+  GitCommit:        v1.3.4-0-gd6d73eb8
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+root@vmvmvmvm:~# systemctl start docker
+root@vmvmvmvm:~# docker version
+Client: Docker Engine - Community
+ Version:           29.2.1
+ API version:       1.53
+ Go version:        go1.25.6
+ Git commit:        a5c7197
+ Built:             Mon Feb  2 17:17:26 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.2.1
+  API version:      1.53 (minimum version 1.44)
+  Go version:       go1.25.6
+  Git commit:       6bc6209
+  Built:            Mon Feb  2 17:17:26 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.1
+  GitCommit:        dea7da592f5d1d2b7755e3a161be07f43fad8f75
+ runc:
+  Version:          1.3.4
+  GitCommit:        v1.3.4-0-gd6d73eb8
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+root@vmvmvmvm:~# uname
+Linux
+root@vmvmvmvm:~# cat/etc/os -release
+bash: cat/etc/os: No such file or directory
+root@vmvmvmvm:~# cat/etc/os-release
+bash: cat/etc/os-release: No such file or directory
+root@vmvmvmvm:~# docker images
+                                                                            i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   ef54e839ef54       25.9kB         9.52kB    U   
+root@vmvmvmvm:~# docker pull ubuntu
+Using default tag: latest
+latest: Pulling from library/ubuntu
+01d7766a2e4a: Pull complete 
+fd8cda969ed2: Download complete 
+Digest: sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9
+Status: Downloaded newer image for ubuntu:latest
+docker.io/library/ubuntu:latest
+root@vmvmvmvm:~# docker images
+                                                                            i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   ef54e839ef54       25.9kB         9.52kB    U   
+ubuntu:latest        d1e2e92c075e        119MB         31.7MB        
+root@vmvmvmvm:~# docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+root@vmvmvmvm:~# docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
+081b45fdfea8   hello-world   "/hello"   19 minutes ago   Exited (0) 19 minutes ago             romantic_lamarr
+root@vmvmvmvm:~# docker run ubuntu
+root@vmvmvmvm:~# docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+root@vmvmvmvm:~# docker rm 66f
+Error response from daemon: No such container: 66f
+root@vmvmvmvm:~# docker rm 081
+081
+root@vmvmvmvm:~# docker ps -a
+CONTAINER ID   IMAGE     COMMAND       CREATED         STATUS                     PORTS     NAMES
+be576d9d5aad   ubuntu    "/bin/bash"   3 minutes ago   Exited (0) 3 minutes ago             pensive_goldstine
+root@vmvmvmvm:~# docker run -itd ubuntu
+47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74
+root@vmvmvmvm:~# docker ps
+CONTAINER ID   IMAGE     COMMAND       CREATED          STATUS          PORTS     NAMES
+47c0806451b2   ubuntu    "/bin/bash"   13 seconds ago   Up 13 seconds             loving_nightingale
+root@vmvmvmvm:~# docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+ad15cf4854b1   bridge    bridge    local
+f515f6480451   host      host      local
+41a8ba431ac9   none      null      local
+root@vmvmvmvm:~# ^C
+root@vmvmvmvm:~# docker inspect bridge
+[
+    {
+        "Name": "bridge",
+        "Id": "ad15cf4854b1429c2f35467425ef4bd002e11a95fee34fca675ccea86392466a",
+        "Created": "2026-02-26T03:50:12.758732547Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {},
+        "Containers": {
+            "47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74": {
+                "Name": "loving_nightingale",
+                "EndpointID": "35fd7a19cae01d3025f5eef0745d10783aaaaecfa1181616957984587174f119",
+                "MacAddress": "a2:aa:56:d4:b5:ba",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.17.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]
+root@vmvmvmvm:~# docker inspect 47c
+[
+    {
+        "Id": "47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74",
+        "Created": "2026-02-26T04:16:34.10181375Z",
+        "Path": "/bin/bash",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 14884,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-02-26T04:16:34.242622168Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9",
+        "ResolvConfPath": "/var/lib/docker/containers/47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74/hostname",
+        "HostsPath": "/var/lib/docker/containers/47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74/hosts",
+        "LogPath": "/var/lib/docker/containers/47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74/47c0806451b2a078bf1239c1127d6afc516529b353870a75c755edfcd4977b74-json.log",
+        "Name": "/loving_nightingale",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                34,
+                96
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "47c0806451b2",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": true,
+            "OpenStdin": true,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "/bin/bash"
+            ],
+            "Image": "ubuntu",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": null,
+            "Labels": {
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.version": "24.04"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "746aed58e7a29bfb306ee93037c4aa2e98ecfa0d867be381dcca669106a0cb06",
+            "SandboxKey": "/var/run/docker/netns/746aed58e7a2",
+            "Ports": {},
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "ad15cf4854b1429c2f35467425ef4bd002e11a95fee34fca675ccea86392466a",
+                    "EndpointID": "35fd7a19cae01d3025f5eef0745d10783aaaaecfa1181616957984587174f119",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "MacAddress": "a2:aa:56:d4:b5:ba",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:98ff7968124952e719a8a69bb3cccdd217f5fe758108ac4f21ad22e1df44d237",
+            "size": 424,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-02-10T00:00:00Z",
+                "org.opencontainers.image.revision": "385384516f9bf26ae3520bb32aa512c4c5bdfb68",
+                "org.opencontainers.image.source": "https://git.launchpad.net/cloud-images/+oci/ubuntu-base",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/ubuntu",
+                "org.opencontainers.image.version": "24.04"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
+root@vmvmvmvm:~# ping 172.17.0.2
+PING 172.17.0.2 (172.17.0.2) 56(84) bytes of data.
+64 bytes from 172.17.0.2: icmp_seq=1 ttl=64 time=0.067 ms
+64 bytes from 172.17.0.2: icmp_seq=2 ttl=64 time=0.052 ms
+64 bytes from 172.17.0.2: icmp_seq=3 ttl=64 time=0.072 ms
+64 bytes from 172.17.0.2: icmp_seq=4 ttl=64 time=0.055 ms
+64 bytes from 172.17.0.2: icmp_seq=5 ttl=64 time=0.061 ms
+64 bytes from 172.17.0.2: icmp_seq=6 ttl=64 time=0.058 ms
+64 bytes from 172.17.0.2: icmp_seq=7 ttl=64 time=0.058 ms
+^C
+--- 172.17.0.2 ping statistics ---
+7 packets transmitted, 7 received, 0% packet loss, time 6145ms
+rtt min/avg/max/mdev = 0.052/0.060/0.072/0.006 ms
+root@vmvmvmvm:~# docker run -itd ubuntu
+328accc0e811114f69ad744019fe2eff028c0458cefe895b5c0c3e0c258aa9f9
+root@vmvmvmvm:~# docker ps
+CONTAINER ID   IMAGE     COMMAND       CREATED          STATUS          PORTS     NAMES
+328accc0e811   ubuntu    "/bin/bash"   11 seconds ago   Up 10 seconds             bold_goldwasser
+47c0806451b2   ubuntu    "/bin/bash"   22 minutes ago   Up 22 minutes             loving_nightingale
+root@vmvmvmvm:~# docker 328
+docker: unknown command: docker 328
+
+Run 'docker --help' for more information
+root@vmvmvmvm:~# docker inspect 328
+[
+    {
+        "Id": "328accc0e811114f69ad744019fe2eff028c0458cefe895b5c0c3e0c258aa9f9",
+        "Created": "2026-02-26T04:39:06.143708505Z",
+        "Path": "/bin/bash",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 15461,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-02-26T04:39:06.298355877Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9",
+        "ResolvConfPath": "/var/lib/docker/containers/328accc0e811114f69ad744019fe2eff028c0458cefe895b5c0c3e0c258aa9f9/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/328accc0e811114f69ad744019fe2eff028c0458cefe895b5c0c3e0c258aa9f9/hostname",
+        "HostsPath": "/var/lib/docker/containers/328accc0e811114f69ad744019fe2eff028c0458cefe895b5c0c3e0c258aa9f9/hosts",
+        "LogPath": "/var/lib/docker/containers/328accc0e811114f69ad744019fe2eff028c0458cefe895b5c0c3e0c258aa9f9/328accc0e811114f69ad744019fe2eff028c0458cefe895b5c0c3e0c258aa9f9-json.log",
+        "Name": "/bold_goldwasser",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                34,
+                96
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "328accc0e811",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": true,
+            "OpenStdin": true,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "/bin/bash"
+            ],
+            "Image": "ubuntu",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": null,
+            "Labels": {
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.version": "24.04"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "f1bdb2b5fff5ad824f83d348dff609c20d6732c5e904ec8847dfd3ebd3dcf03a",
+            "SandboxKey": "/var/run/docker/netns/f1bdb2b5fff5",
+            "Ports": {},
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "ad15cf4854b1429c2f35467425ef4bd002e11a95fee34fca675ccea86392466a",
+                    "EndpointID": "718b6755e264b8db449bde83f88758d705814688c290ff333c0d84a6fceda247",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.3",
+                    "MacAddress": "b2:a4:a5:11:2f:e9",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:98ff7968124952e719a8a69bb3cccdd217f5fe758108ac4f21ad22e1df44d237",
+            "size": 424,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-02-10T00:00:00Z",
+                "org.opencontainers.image.revision": "385384516f9bf26ae3520bb32aa512c4c5bdfb68",
+                "org.opencontainers.image.source": "https://git.launchpad.net/cloud-images/+oci/ubuntu-base",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/ubuntu",
+                "org.opencontainers.image.version": "24.04"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
+root@vmvmvmvm:~# ping 172.17.0.3
+PING 172.17.0.3 (172.17.0.3) 56(84) bytes of data.
+64 bytes from 172.17.0.3: icmp_seq=1 ttl=64 time=0.069 ms
+64 bytes from 172.17.0.3: icmp_seq=2 ttl=64 time=0.056 ms
+64 bytes from 172.17.0.3: icmp_seq=3 ttl=64 time=0.058 ms
+64 bytes from 172.17.0.3: icmp_seq=4 ttl=64 time=0.055 ms
+^C
+--- 172.17.0.3 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3071ms
+rtt min/avg/max/mdev = 0.055/0.059/0.069/0.005 ms
+root@vmvmvmvm:~# docker ps
+CONTAINER ID   IMAGE     COMMAND       CREATED              STATUS              PORTS     NAMES
+328accc0e811   ubuntu    "/bin/bash"   About a minute ago   Up About a minute             bold_goldwasser
+47c0806451b2   ubuntu    "/bin/bash"   23 minutes ago       Up 23 minutes                 loving_nightingale
+root@vmvmvmvm:~# docker exec -it 47c
+docker: 'docker exec' requires at least 2 arguments
+
+Usage:  docker exec [OPTIONS] CONTAINER COMMAND [ARG...]
+
+See 'docker exec --help' for more information
+root@vmvmvmvm:~# docker exec -it 47c bash
+root@47c0806451b2:/# pwd 
+/
+root@47c0806451b2:/# ls
+bin   dev  home  lib64  mnt  proc  run   srv  tmp  var
+boot  etc  lib   media  opt  root  sbin  sys  usr
+root@47c0806451b2:/# ping 172.17.0.3
+bash: ping: command not found
+root@47c0806451b2:/# sudo apt update
+bash: sudo: command not found
+root@47c0806451b2:/# cat/etc/os-release
+bash: cat/etc/os-release: No such file or directory
+root@47c0806451b2:/# cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+root@47c0806451b2:/# apt update
+Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1879 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]            
+Get:9 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [34.8 kB]
+Get:10 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [3246 kB]
+Get:11 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1209 kB]  
+Get:12 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]                  
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2017 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [2276 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [3471 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [38.1 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.6 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.5 kB]
+Fetched 36.5 MB in 4s (9243 kB/s)                           
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+4 packages can be upgraded. Run 'apt list --upgradable' to see them.
+root@47c0806451b2:/# apt install iputils-ping
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  libcap2-bin libpam-cap
+The following NEW packages will be installed:
+  iputils-ping libcap2-bin libpam-cap
+0 upgraded, 3 newly installed, 0 to remove and 4 not upgraded.
+Need to get 91.2 kB of archives.
+After this operation, 322 kB of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcap2-bin amd64 1:2.66-5ubuntu2.2 [34.2 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 iputils-ping amd64 3:20240117-1ubuntu0.1 [44.6 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpam-cap amd64 1:2.66-5ubuntu2.2 [12.5 kB]
+Fetched 91.2 kB in 1s (115 kB/s)   
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package libcap2-bin.
+(Reading database ... 4381 files and directories currently installed.)
+Preparing to unpack .../libcap2-bin_1%3a2.66-5ubuntu2.2_amd64.deb ...
+Unpacking libcap2-bin (1:2.66-5ubuntu2.2) ...
+Selecting previously unselected package iputils-ping.
+Preparing to unpack .../iputils-ping_3%3a20240117-1ubuntu0.1_amd64.deb ...
+Unpacking iputils-ping (3:20240117-1ubuntu0.1) ...
+Selecting previously unselected package libpam-cap:amd64.
+Preparing to unpack .../libpam-cap_1%3a2.66-5ubuntu2.2_amd64.deb ...
+Unpacking libpam-cap:amd64 (1:2.66-5ubuntu2.2) ...
+Setting up libcap2-bin (1:2.66-5ubuntu2.2) ...
+Setting up libpam-cap:amd64 (1:2.66-5ubuntu2.2) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 79.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.38.2 /usr/local/share/perl/5.38.2 /usr/lib/x86_64-linux-gnu/perl5/5.38 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.38 /usr/share/perl/5.38 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+debconf: falling back to frontend: Teletype
+Setting up iputils-ping (3:20240117-1ubuntu0.1) ...
+root@47c0806451b2:/# ping
+ping: usage error: Destination address required
+root@47c0806451b2:/# ping 172.17.0.3
+PING 172.17.0.3 (172.17.0.3) 56(84) bytes of data.
+64 bytes from 172.17.0.3: icmp_seq=1 ttl=64 time=0.072 ms
+64 bytes from 172.17.0.3: icmp_seq=2 ttl=64 time=0.043 ms
+64 bytes from 172.17.0.3: icmp_seq=3 ttl=64 time=0.048 ms
+64 bytes from 172.17.0.3: icmp_seq=4 ttl=64 time=0.058 ms
+64 bytes from 172.17.0.3: icmp_seq=5 ttl=64 time=0.056 ms
+64 bytes from 172.17.0.3: icmp_seq=6 ttl=64 time=0.057 ms
+64 bytes from 172.17.0.3: icmp_seq=7 ttl=64 time=0.055 ms
+64 bytes from 172.17.0.3: icmp_seq=8 ttl=64 time=0.058 ms
+^C
+--- 172.17.0.3 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 7174ms
+rtt min/avg/max/mdev = 0.043/0.055/0.072/0.007 ms
+root@47c0806451b2:/# docker ps
+bash: docker: command not found
+root@47c0806451b2:/# docker exec 328
+bash: docker: command not found
+root@47c0806451b2:/# docker exec 328 bash
+bash: docker: command not found
+root@47c0806451b2:/# ping 172.17.0.3              
+PING 172.17.0.3 (172.17.0.3) 56(84) bytes of data.
+64 bytes from 172.17.0.3: icmp_seq=1 ttl=64 time=0.043 ms
+64 bytes from 172.17.0.3: icmp_seq=2 ttl=64 time=0.053 ms
+64 bytes from 172.17.0.3: icmp_seq=3 ttl=64 time=0.055 ms
+64 bytes from 172.17.0.3: icmp_seq=4 ttl=64 time=0.059 ms
+64 bytes from 172.17.0.3: icmp_seq=5 ttl=64 time=0.051 ms
+^C
+--- 172.17.0.3 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4134ms
+rtt min/avg/max/mdev = 0.043/0.052/0.059/0.005 ms
+root@47c0806451b2:/# exit
+exit
+root@vmvmvmvm:~# docker ps
+CONTAINER ID   IMAGE     COMMAND       CREATED          STATUS          PORTS     NAMES
+328accc0e811   ubuntu    "/bin/bash"   12 minutes ago   Up 12 minutes             bold_goldwasser
+47c0806451b2   ubuntu    "/bin/bash"   35 minutes ago   Up 35 minutes             loving_nightingale
+root@vmvmvmvm:~# docker images
+                                                                            i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   ef54e839ef54       25.9kB         9.52kB        
+ubuntu:latest        d1e2e92c075e        119MB         31.7MB    U   
+root@vmvmvmvm:~# docker run -itd alpine
+Unable to find image 'alpine:latest' locally
+latest: Pulling from library/alpine
+589002ba0eae: Pull complete 
+9e595aac14e0: Download complete 
+caa817ad3aea: Download complete 
+Digest: sha256:25109184c71bdad752c8312a8623239686a9a2071e8825f20acb8f2198c3f659
+Status: Downloaded newer image for alpine:latest
+5267eee79c982ea261ea59467cbf51141360e74136f333c2bb3a3b1753542f0f
+root@vmvmvmvm:~# docker images
+                                                                            i Info →   U  In Use
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest        25109184c71b       13.1MB         3.95MB    U   
+hello-world:latest   ef54e839ef54       25.9kB         9.52kB        
+ubuntu:latest        d1e2e92c075e        119MB         31.7MB    U   
+root@vmvmvmvm:~# docker ps
+CONTAINER ID   IMAGE     COMMAND       CREATED          STATUS          PORTS     NAMES
+5267eee79c98   alpine    "/bin/sh"     51 seconds ago   Up 50 seconds             modest_hypatia
+328accc0e811   ubuntu    "/bin/bash"   17 minutes ago   Up 17 minutes             bold_goldwasser
+47c0806451b2   ubuntu    "/bin/bash"   40 minutes ago   Up 40 minutes             loving_nightingale
+root@vmvmvmvm:~# docker exec -it 526
+docker: 'docker exec' requires at least 2 arguments
+
+Usage:  docker exec [OPTIONS] CONTAINER COMMAND [ARG...]
+
+See 'docker exec --help' for more information
+root@vmvmvmvm:~# docker exec -it 526 bash
+OCI runtime exec failed: exec failed: unable to start container process: exec: "bash": executable file not found in $PATH
+root@vmvmvmvm:~# docker exec -it 526 sh
+/ # pwd
+/
+/ # ls
+bin    etc    lib    mnt    proc   run    srv    tmp    var
+dev    home   media  opt    root   sbin   sys    usr
+/ # ping
+BusyBox v1.37.0 (2025-12-16 14:19:28 UTC) multi-call binary.
+
+Usage: ping [OPTIONS] HOST
+
+Send ICMP ECHO_REQUESTs to HOST
+
+        -4,-6           Force IP or IPv6 name resolution
+        -c CNT          Send only CNT pings
+        -s SIZE         Send SIZE data bytes in packets (default 56)
+        -i SECS         Interval
+        -A              Ping as soon as reply is received
+        -t TTL          Set TTL
+        -I IFACE/IP     Source interface or IP address
+        -W SEC          Seconds to wait for the first response (default 10)
+                        (after all -c CNT packets are sent)
+        -w SEC          Seconds until ping exits (default:infinite)
+                        (can exit earlier with -c CNT)
+        -q              Quiet, only display output at start/finish
+        -p HEXBYTE      Payload pattern
+/ # cat /ets/os-release
+cat: can't open '/ets/os-release': No such file or directory
+/ # cat /etc/os-release
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.23.3
+PRETTY_NAME="Alpine Linux v3.23"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+/ # ping 172.17.0.2
+PING 172.17.0.2 (172.17.0.2): 56 data bytes
+64 bytes from 172.17.0.2: seq=0 ttl=64 time=0.122 ms
+64 bytes from 172.17.0.2: seq=1 ttl=64 time=0.062 ms
+64 bytes from 172.17.0.2: seq=2 ttl=64 time=0.076 ms
+^C
+--- 172.17.0.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.062/0.086/0.122 ms

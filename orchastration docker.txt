@@ -1,0 +1,590 @@
+Requesting a Cloud Shell.Succeeded. 
+Connecting terminal...
+
+
+MOTD: Share your feedback and help us improve Cloud Shell: https://aka.ms/cloudshell/feedback
+
+VERBOSE: Authenticating to Azure ...
+PS /home/azureuser> sudo su -                                                                                                                 
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
+PS /home/azureuser> docker service ls                  
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+PS /home/azureuser> ssh snikhil1729@20.106.19.244             
+The authenticity of host '20.106.19.244 (20.106.19.244)' can't be established.
+ED25519 key fingerprint is SHA256:I7jCqhXAro5kbYafmOz994c3Ha3yv+lfoU4kLaM/JSc.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '20.106.19.244' (ED25519) to the list of known hosts.
+snikhil1729@20.106.19.244's password: 
+hostfile_replace_entries: mkstemp: Input/output error
+update_known_hosts: hostfile_replace_entries failed for /home/azureuser/.ssh/known_hosts: Input/output error
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.14.0-1017-azure x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Mar  3 06:00:42 UTC 2026
+
+  System load:  0.01              Processes:             129
+  Usage of /:   8.5% of 28.02GB   Users logged in:       0
+  Memory usage: 5%                IPv4 address for eth0: 172.19.0.4
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+52 updates can be applied immediately.
+39 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+1 additional security update can be applied with ESM Apps.
+Learn more about enabling ESM Apps service at https://ubuntu.com/esm
+
+
+Last login: Tue Mar  3 05:45:21 2026 from 4.151.247.81
+snikhil1729@doc1:~$ sudo su -
+root@doc1:~# docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE          PORTS
+mni01ep7i226   webs      replicated   1/1        nginx:latest   *:8090->80/tcp
+root@doc1:~# docker node ls
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+cobdwjlcaz8ap17ug1atk1at1 *   doc1       Ready     Active         Leader           28.2.2
+ion58bzib851mp5mev17u68h7     doc2       Ready     Active                          28.2.2
+twyutw7kc0wd84fdi4acymk59     doc3       Ready     Active                          28.2.2
+root@doc1:~# docker service sacle webs=10
+docker: unknown command: docker service sacle
+
+Usage:  docker service
+
+Run 'docker service --help' for more information
+root@doc1:~# docker service scale webs=10
+webs scaled to 10
+overall progress: 10 out of 10 tasks 
+1/10: running   [==================================================>] 
+2/10: running   [==================================================>] 
+3/10: running   [==================================================>] 
+4/10: running   [==================================================>] 
+5/10: running   [==================================================>] 
+6/10: running   [==================================================>] 
+7/10: running   [==================================================>] 
+8/10: running   [==================================================>] 
+9/10: running   [==================================================>] 
+10/10: running   [==================================================>] 
+verify: Service webs converged 
+root@doc1:~# docker service ps webs
+ID             NAME      IMAGE          NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+ycf7tdf6wh7n   webs.1    nginx:latest   doc1      Running         Running 7 minutes ago              
+yomz4kmbyuxm   webs.2    nginx:latest   doc3      Running         Running 41 seconds ago             
+deqrteryxltg   webs.3    nginx:latest   doc2      Running         Running 43 seconds ago             
+lbftfno1rd99   webs.4    nginx:latest   doc2      Running         Running 43 seconds ago             
+1m0y97edaqno   webs.5    nginx:latest   doc3      Running         Running 41 seconds ago             
+wek578gs7fhy   webs.6    nginx:latest   doc2      Running         Running 43 seconds ago             
+7hzo71ewh1yb   webs.7    nginx:latest   doc3      Running         Running 41 seconds ago             
+gtxzdys3qy4u   webs.8    nginx:latest   doc3      Running         Running 41 seconds ago             
+9a4vidt4xkin   webs.9    nginx:latest   doc1      Running         Running 50 seconds ago             
+wcu28un1f7i5   webs.10   nginx:latest   doc1      Running         Running 50 seconds ago             
+root@doc1:~# docker node update --help
+Usage:  docker node update [OPTIONS] NODE
+
+Update a node
+
+Options:
+      --availability string   Availability of the node ("active", "pause", "drain")
+      --label-add list        Add or update a node label ("key=value")
+      --label-rm list         Remove a node label if exists
+      --role string           Role of the node ("worker", "manager")
+root@doc1:~# docker node update --availability drain doc3
+doc3
+root@doc1:~# docker service ps webs
+ID             NAME         IMAGE          NODE      DESIRED STATE   CURRENT STATE             ERROR     PORTS
+ycf7tdf6wh7n   webs.1       nginx:latest   doc1      Running         Running 9 minutes ago               
+lg4w3zivv7qq   webs.2       nginx:latest   doc2      Running         Running 11 seconds ago              
+yomz4kmbyuxm    \_ webs.2   nginx:latest   doc3      Shutdown        Shutdown 11 seconds ago             
+deqrteryxltg   webs.3       nginx:latest   doc2      Running         Running 2 minutes ago               
+lbftfno1rd99   webs.4       nginx:latest   doc2      Running         Running 2 minutes ago               
+ijisvipkdh2d   webs.5       nginx:latest   doc2      Running         Running 11 seconds ago              
+1m0y97edaqno    \_ webs.5   nginx:latest   doc3      Shutdown        Shutdown 12 seconds ago             
+wek578gs7fhy   webs.6       nginx:latest   doc2      Running         Running 2 minutes ago               
+rduusoiou2uu   webs.7       nginx:latest   doc1      Running         Running 11 seconds ago              
+7hzo71ewh1yb    \_ webs.7   nginx:latest   doc3      Shutdown        Shutdown 11 seconds ago             
+e1bt92h5ernq   webs.8       nginx:latest   doc1      Running         Running 11 seconds ago              
+gtxzdys3qy4u    \_ webs.8   nginx:latest   doc3      Shutdown        Shutdown 11 seconds ago             
+9a4vidt4xkin   webs.9       nginx:latest   doc1      Running         Running 2 minutes ago               
+wcu28un1f7i5   webs.10      nginx:latest   doc1      Running         Running 2 minutes ago               
+root@doc1:~# docker service scale webs=5
+webs scaled to 5
+overall progress: 5 out of 5 tasks 
+1/5: running   [==================================================>] 
+2/5: running   [==================================================>] 
+3/5: running   [==================================================>] 
+4/5: running   [==================================================>] 
+5/5: running   [==================================================>] 
+verify: Service webs converged 
+root@doc1:~# docker service ps webs
+ID             NAME         IMAGE          NODE      DESIRED STATE   CURRENT STATE                 ERROR     PORTS
+ycf7tdf6wh7n   webs.1       nginx:latest   doc1      Running         Running 10 minutes ago                  
+lg4w3zivv7qq   webs.2       nginx:latest   doc2      Running         Running about a minute ago              
+yomz4kmbyuxm    \_ webs.2   nginx:latest   doc3      Shutdown        Shutdown about a minute ago             
+deqrteryxltg   webs.3       nginx:latest   doc2      Running         Running 3 minutes ago                   
+lbftfno1rd99   webs.4       nginx:latest   doc2      Running         Running 3 minutes ago                   
+1m0y97edaqno   webs.5       nginx:latest   doc3      Shutdown        Shutdown about a minute ago             
+rduusoiou2uu   webs.7       nginx:latest   doc1      Running         Running about a minute ago              
+7hzo71ewh1yb    \_ webs.7   nginx:latest   doc3      Shutdown        Shutdown about a minute ago             
+gtxzdys3qy4u   webs.8       nginx:latest   doc3      Shutdown        Shutdown about a minute ago             
+root@doc1:~# docker service scale webs=15
+webs scaled to 15
+overall progress: 15 out of 15 tasks 
+1/15: running   [==================================================>] 
+2/15: running   [==================================================>] 
+3/15: running   [==================================================>] 
+4/15: running   [==================================================>] 
+5/15: running   [==================================================>] 
+6/15: running   [==================================================>] 
+7/15: running   [==================================================>] 
+8/15: running   [==================================================>] 
+9/15: running   [==================================================>] 
+10/15: running   [==================================================>] 
+11/15: running   [==================================================>] 
+12/15: running   [==================================================>] 
+13/15: running   [==================================================>] 
+14/15: running   [==================================================>] 
+15/15: running   [==================================================>] 
+verify: Service webs converged 
+root@doc1:~# docker service ps webs
+ID             NAME         IMAGE          NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+ycf7tdf6wh7n   webs.1       nginx:latest   doc1      Running         Running 11 minutes ago             
+lg4w3zivv7qq   webs.2       nginx:latest   doc2      Running         Running 2 minutes ago              
+yomz4kmbyuxm    \_ webs.2   nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+deqrteryxltg   webs.3       nginx:latest   doc2      Running         Running 4 minutes ago              
+lbftfno1rd99   webs.4       nginx:latest   doc2      Running         Running 4 minutes ago              
+p9ttkq5mop4k   webs.5       nginx:latest   doc2      Running         Running 11 seconds ago             
+1m0y97edaqno    \_ webs.5   nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+0do28kwk211i   webs.6       nginx:latest   doc2      Running         Running 11 seconds ago             
+rduusoiou2uu   webs.7       nginx:latest   doc1      Running         Running 2 minutes ago              
+7hzo71ewh1yb    \_ webs.7   nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+l3u81cwpsfkp   webs.8       nginx:latest   doc1      Running         Running 10 seconds ago             
+gtxzdys3qy4u    \_ webs.8   nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+2ix4yk297sua   webs.9       nginx:latest   doc1      Running         Running 9 seconds ago              
+y4mtwirmofdk   webs.10      nginx:latest   doc1      Running         Running 10 seconds ago             
+87c3luutpidi   webs.11      nginx:latest   doc1      Running         Running 10 seconds ago             
+6rvhrlfggxnz   webs.12      nginx:latest   doc2      Running         Running 11 seconds ago             
+o733gdm3f2em   webs.13      nginx:latest   doc2      Running         Running 11 seconds ago             
+ycifark7fpf7   webs.14      nginx:latest   doc1      Running         Running 10 seconds ago             
+fmlurknvekdq   webs.15      nginx:latest   doc1      Running         Running 10 seconds ago             
+root@doc1:~# docker service scale webs=5
+webs scaled to 5
+overall progress: 5 out of 5 tasks 
+1/5: running   [==================================================>] 
+2/5: running   [==================================================>] 
+3/5: running   [==================================================>] 
+4/5: running   [==================================================>] 
+5/5: running   [==================================================>] 
+verify: Service webs converged 
+root@doc1:~# docker service ps webs
+ID             NAME         IMAGE          NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+ycf7tdf6wh7n   webs.1       nginx:latest   doc1      Running         Running 11 minutes ago             
+lg4w3zivv7qq   webs.2       nginx:latest   doc2      Running         Running 2 minutes ago              
+yomz4kmbyuxm    \_ webs.2   nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+deqrteryxltg   webs.3       nginx:latest   doc2      Running         Running 4 minutes ago              
+lbftfno1rd99   webs.4       nginx:latest   doc2      Running         Running 4 minutes ago              
+1m0y97edaqno   webs.5       nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+rduusoiou2uu   webs.7       nginx:latest   doc1      Running         Running 2 minutes ago              
+7hzo71ewh1yb    \_ webs.7   nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+gtxzdys3qy4u   webs.8       nginx:latest   doc3      Shutdown        Shutdown 2 minutes ago             
+root@doc1:~# docker node update --availability active doc3
+doc3
+root@doc1:~# docker service scale webs=15
+webs scaled to 15
+overall progress: 15 out of 15 tasks 
+1/15: running   [==================================================>] 
+2/15: running   [==================================================>] 
+3/15: running   [==================================================>] 
+4/15: running   [==================================================>] 
+5/15: running   [==================================================>] 
+6/15: running   [==================================================>] 
+7/15: running   [==================================================>] 
+8/15: running   [==================================================>] 
+9/15: running   [==================================================>] 
+10/15: running   [==================================================>] 
+11/15: running   [==================================================>] 
+12/15: running   [==================================================>] 
+13/15: running   [==================================================>] 
+14/15: running   [==================================================>] 
+15/15: running   [==================================================>] 
+verify: Service webs converged 
+root@doc1:~# docker service ps
+docker: 'docker service ps' requires at least 1 argument
+
+Usage:  docker service ps [OPTIONS] SERVICE [SERVICE...]
+
+See 'docker service ps --help' for more information
+root@doc1:~# docker service ps webs
+ID             NAME         IMAGE          NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+ycf7tdf6wh7n   webs.1       nginx:latest   doc1      Running         Running 12 minutes ago             
+lg4w3zivv7qq   webs.2       nginx:latest   doc2      Running         Running 3 minutes ago              
+yomz4kmbyuxm    \_ webs.2   nginx:latest   doc3      Shutdown        Shutdown 3 minutes ago             
+deqrteryxltg   webs.3       nginx:latest   doc2      Running         Running 5 minutes ago              
+lbftfno1rd99   webs.4       nginx:latest   doc2      Running         Running 5 minutes ago              
+rjdt1biyuh5v   webs.5       nginx:latest   doc2      Running         Running 18 seconds ago             
+1m0y97edaqno    \_ webs.5   nginx:latest   doc3      Shutdown        Shutdown 3 minutes ago             
+kmwkhnvmebik   webs.6       nginx:latest   doc3      Running         Running 17 seconds ago             
+rduusoiou2uu   webs.7       nginx:latest   doc1      Running         Running 3 minutes ago              
+7hzo71ewh1yb    \_ webs.7   nginx:latest   doc3      Shutdown        Shutdown 3 minutes ago             
+y7tyzo1dbs88   webs.8       nginx:latest   doc3      Running         Running 17 seconds ago             
+gtxzdys3qy4u    \_ webs.8   nginx:latest   doc3      Shutdown        Shutdown 3 minutes ago             
+n0dxs2r1626x   webs.9       nginx:latest   doc2      Running         Running 18 seconds ago             
+nv4g4dejlw0l   webs.10      nginx:latest   doc3      Running         Running 17 seconds ago             
+il558m0w1803   webs.11      nginx:latest   doc1      Running         Running 18 seconds ago             
+usldpmxrwgxn   webs.12      nginx:latest   doc1      Running         Running 18 seconds ago             
+yhqrz0c71jpe   webs.13      nginx:latest   doc3      Running         Running 18 seconds ago             
+l8rfuwltykxi   webs.14      nginx:latest   doc1      Running         Running 18 seconds ago             
+60ehwp3jbiy6   webs.15      nginx:latest   doc3      Running         Running 18 seconds ago             
+root@doc1:~# docker node update --availability pause doc2
+doc2
+root@doc1:~# docker service ps
+docker: 'docker service ps' requires at least 1 argument
+
+Usage:  docker service ps [OPTIONS] SERVICE [SERVICE...]
+
+See 'docker service ps --help' for more information
+root@doc1:~# docker serrvice ps webs
+docker: unknown command: docker serrvice
+
+Run 'docker --help' for more information
+root@doc1:~# docker service ps webs
+ID             NAME         IMAGE          NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+ycf7tdf6wh7n   webs.1       nginx:latest   doc1      Running         Running 18 minutes ago             
+lg4w3zivv7qq   webs.2       nginx:latest   doc2      Running         Running 9 minutes ago              
+yomz4kmbyuxm    \_ webs.2   nginx:latest   doc3      Shutdown        Shutdown 9 minutes ago             
+deqrteryxltg   webs.3       nginx:latest   doc2      Running         Running 11 minutes ago             
+lbftfno1rd99   webs.4       nginx:latest   doc2      Running         Running 11 minutes ago             
+rjdt1biyuh5v   webs.5       nginx:latest   doc2      Running         Running 6 minutes ago              
+1m0y97edaqno    \_ webs.5   nginx:latest   doc3      Shutdown        Shutdown 9 minutes ago             
+kmwkhnvmebik   webs.6       nginx:latest   doc3      Running         Running 6 minutes ago              
+rduusoiou2uu   webs.7       nginx:latest   doc1      Running         Running 9 minutes ago              
+7hzo71ewh1yb    \_ webs.7   nginx:latest   doc3      Shutdown        Shutdown 9 minutes ago             
+y7tyzo1dbs88   webs.8       nginx:latest   doc3      Running         Running 6 minutes ago              
+gtxzdys3qy4u    \_ webs.8   nginx:latest   doc3      Shutdown        Shutdown 9 minutes ago             
+n0dxs2r1626x   webs.9       nginx:latest   doc2      Running         Running 6 minutes ago              
+nv4g4dejlw0l   webs.10      nginx:latest   doc3      Running         Running 6 minutes ago              
+il558m0w1803   webs.11      nginx:latest   doc1      Running         Running 6 minutes ago              
+usldpmxrwgxn   webs.12      nginx:latest   doc1      Running         Running 6 minutes ago              
+yhqrz0c71jpe   webs.13      nginx:latest   doc3      Running         Running 6 minutes ago              
+l8rfuwltykxi   webs.14      nginx:latest   doc1      Running         Running 6 minutes ago              
+60ehwp3jbiy6   webs.15      nginx:latest   doc3      Running         Running 6 minutes ago              
+root@doc1:~# docker network ls
+NETWORK ID     NAME              DRIVER    SCOPE
+2015f3e99fc2   bridge            bridge    local
+7b5af0595817   docker_gwbridge   bridge    local
+c3d4ed029ceb   host              host      local
+90dfywdlql11   ingress           overlay   swarm
+6f9b68062e79   none              null      local
+root@doc1:~# docker inspect ingress
+[
+    {
+        "Name": "ingress",
+        "Id": "90dfywdlql11jgui1v0qntj2o",
+        "Created": "2026-03-03T05:53:29.471293616Z",
+        "Scope": "swarm",
+        "Driver": "overlay",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.0.0.0/24",
+                    "Gateway": "10.0.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": true,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "03a6b22f15fff25a7d25f6aea338be05a775d33556e8b601120f6cce9d813282": {
+                "Name": "webs.14.l8rfuwltykxipmxd8ezvjc1ew",
+                "EndpointID": "7b3bdae09d488515451e68eb6f7251eaea3d30ff3e05a3247a2231abad819519",
+                "MacAddress": "02:42:0a:00:00:22",
+                "IPv4Address": "10.0.0.34/24",
+                "IPv6Address": ""
+            },
+            "217bb2641fe7e90d2b51c39422304d4415d0973e9c7dcc5cb996c3fddd57d79b": {
+                "Name": "webs.11.il558m0w1803032g1bqki4wpb",
+                "EndpointID": "aaaf68ab8405647c58ed0c40705d974c7d1fe1c389ea1798476361ef64c4c841",
+                "MacAddress": "02:42:0a:00:00:26",
+                "IPv4Address": "10.0.0.38/24",
+                "IPv6Address": ""
+            },
+            "789f2143dddea7cbedd050a544abe54e885d22e614b195e99c3fe9de44360e37": {
+                "Name": "webs.1.ycf7tdf6wh7n69cbw7rw520h4",
+                "EndpointID": "c00e3995490b03402a7928effbaa7d2bfdfa6750116f270f47ec022be71c2593",
+                "MacAddress": "02:42:0a:00:00:06",
+                "IPv4Address": "10.0.0.6/24",
+                "IPv6Address": ""
+            },
+            "7e6b351cccdc389790536cce42595d208f3480527f452890d80fdb791349646d": {
+                "Name": "webs.7.rduusoiou2uu9d57wyz0tfls3",
+                "EndpointID": "ebd4271d85af2c904fda2717c6a2d2eb66053104a015b3d42d6ba648e6b0f6e3",
+                "MacAddress": "02:42:0a:00:00:10",
+                "IPv4Address": "10.0.0.16/24",
+                "IPv6Address": ""
+            },
+            "b2c7c56b0d029f910eb43e290246ec6f680a43e5ce5e6e3a4e5dcc91df5f7dfd": {
+                "Name": "webs.12.usldpmxrwgxnnnuyrqxjzouk4",
+                "EndpointID": "cf2c2186addeab87628c84028fc6cac74a422374ff2b1ed15b36874a9469790b",
+                "MacAddress": "02:42:0a:00:00:27",
+                "IPv4Address": "10.0.0.39/24",
+                "IPv6Address": ""
+            },
+            "ingress-sbox": {
+                "Name": "ingress-endpoint",
+                "EndpointID": "bd9ef2bca99618a9251e0c36cffb228811b584c96434fccad8caaa500e0c1be0",
+                "MacAddress": "02:42:0a:00:00:02",
+                "IPv4Address": "10.0.0.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {
+            "com.docker.network.driver.overlay.vxlanid_list": "4096"
+        },
+        "Labels": {},
+        "Peers": [
+            {
+                "Name": "ea4171de36cb",
+                "IP": "172.19.0.4"
+            },
+            {
+                "Name": "154f16fe3397",
+                "IP": "172.19.0.5"
+            },
+            {
+                "Name": "a3265462d61c",
+                "IP": "172.19.1.4"
+            }
+        ]
+    }
+]
+root@doc1:~# docker inspect doc1
+[
+    {
+        "ID": "cobdwjlcaz8ap17ug1atk1at1",
+        "Version": {
+            "Index": 9
+        },
+        "CreatedAt": "2026-03-03T05:53:28.947012229Z",
+        "UpdatedAt": "2026-03-03T05:53:29.455516857Z",
+        "Spec": {
+            "Labels": {},
+            "Role": "manager",
+            "Availability": "active"
+        },
+        "Description": {
+            "Hostname": "doc1",
+            "Platform": {
+                "Architecture": "x86_64",
+                "OS": "linux"
+            },
+            "Resources": {
+                "NanoCPUs": 2000000000,
+                "MemoryBytes": 8275603456
+            },
+            "Engine": {
+                "EngineVersion": "28.2.2",
+                "Plugins": [
+                    {
+                        "Type": "Log",
+                        "Name": "awslogs"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "fluentd"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "gcplogs"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "gelf"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "journald"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "json-file"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "local"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "splunk"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "syslog"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "bridge"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "host"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "ipvlan"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "macvlan"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "null"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "overlay"
+                    },
+                    {
+                        "Type": "Volume",
+                        "Name": "local"
+                    }
+                ]
+            },
+            "TLSInfo": {
+                "TrustRoot": "-----BEGIN CERTIFICATE-----\nMIIBajCCARCgAwIBAgIUPCGCC2gIEQV4izLETiXh8LCnUk8wCgYIKoZIzj0EAwIw\nEzERMA8GA1UEAxMIc3dhcm0tY2EwHhcNMjYwMzAzMDU0ODAwWhcNNDYwMjI2MDU0\nODAwWjATMREwDwYDVQQDEwhzd2FybS1jYTBZMBMGByqGSM49AgEGCCqGSM49AwEH\nA0IABM67tkYGOAInmoquxV4z9ypVo/D8SA8+7ic8gxSz9c67O58n8sHWbcLs+K4i\niMFeaef1AiEr1SRF63RcgLZChqGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMB\nAf8EBTADAQH/MB0GA1UdDgQWBBQBsJ81VFfDnbA93bIqHAbC9HSh5jAKBggqhkjO\nPQQDAgNIADBFAiEAv8OhAVFtf2mYUYBg7nlypuM0wJVRd0+mUkChgQwdzU8CIASK\n47JoCyrLRau+Q4o8mMEDdl8q89dizBMlGkH2IYjL\n-----END CERTIFICATE-----\n",
+                "CertIssuerSubject": "MBMxETAPBgNVBAMTCHN3YXJtLWNh",
+                "CertIssuerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzru2RgY4Aieaiq7FXjP3KlWj8PxIDz7uJzyDFLP1zrs7nyfywdZtwuz4riKIwV5p5/UCISvVJEXrdFyAtkKGoQ=="
+            }
+        },
+        "Status": {
+            "State": "ready",
+            "Addr": "172.19.0.4"
+        },
+        "ManagerStatus": {
+            "Leader": true,
+            "Reachability": "reachable",
+            "Addr": "172.19.0.4:2377"
+        }
+    }
+]
+root@doc1:~# docker inspect doc2
+[
+    {
+        "ID": "ion58bzib851mp5mev17u68h7",
+        "Version": {
+            "Index": 109
+        },
+        "CreatedAt": "2026-03-03T05:53:42.645972834Z",
+        "UpdatedAt": "2026-03-03T06:15:17.597011315Z",
+        "Spec": {
+            "Labels": {},
+            "Role": "worker",
+            "Availability": "pause"
+        },
+        "Description": {
+            "Hostname": "doc2",
+            "Platform": {
+                "Architecture": "x86_64",
+                "OS": "linux"
+            },
+            "Resources": {
+                "NanoCPUs": 2000000000,
+                "MemoryBytes": 8275603456
+            },
+            "Engine": {
+                "EngineVersion": "28.2.2",
+                "Plugins": [
+                    {
+                        "Type": "Log",
+                        "Name": "awslogs"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "fluentd"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "gcplogs"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "gelf"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "journald"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "json-file"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "local"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "splunk"
+                    },
+                    {
+                        "Type": "Log",
+                        "Name": "syslog"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "bridge"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "host"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "ipvlan"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "macvlan"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "null"
+                    },
+                    {
+                        "Type": "Network",
+                        "Name": "overlay"
+                    },
+                    {
+                        "Type": "Volume",
+                        "Name": "local"
+                    }
+                ]
+            },
+            "TLSInfo": {
+                "TrustRoot": "-----BEGIN CERTIFICATE-----\nMIIBajCCARCgAwIBAgIUPCGCC2gIEQV4izLETiXh8LCnUk8wCgYIKoZIzj0EAwIw\nEzERMA8GA1UEAxMIc3dhcm0tY2EwHhcNMjYwMzAzMDU0ODAwWhcNNDYwMjI2MDU0\nODAwWjATMREwDwYDVQQDEwhzd2FybS1jYTBZMBMGByqGSM49AgEGCCqGSM49AwEH\nA0IABM67tkYGOAInmoquxV4z9ypVo/D8SA8+7ic8gxSz9c67O58n8sHWbcLs+K4i\niMFeaef1AiEr1SRF63RcgLZChqGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMB\nAf8EBTADAQH/MB0GA1UdDgQWBBQBsJ81VFfDnbA93bIqHAbC9HSh5jAKBggqhkjO\nPQQDAgNIADBFAiEAv8OhAVFtf2mYUYBg7nlypuM0wJVRd0+mUkChgQwdzU8CIASK\n47JoCyrLRau+Q4o8mMEDdl8q89dizBMlGkH2IYjL\n-----END CERTIFICATE-----\n",
+                "CertIssuerSubject": "MBMxETAPBgNVBAMTCHN3YXJtLWNh",
+                "CertIssuerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzru2RgY4Aieaiq7FXjP3KlWj8PxIDz7uJzyDFLP1zrs7nyfywdZtwuz4riKIwV5p5/UCISvVJEXrdFyAtkKGoQ=="
+            }
+        },
+        "Status": {
+            "State": "ready",
+            "Addr": "172.19.0.5"
+        }
+    }
+]
+root@doc1:~# 
